@@ -13,7 +13,15 @@ class Functions
         foreach (glob($config->get('PAGES_PATH') . '*.php') as $file) {
             $slug = basename($file, '.php');
             $path = $slug === 'home' ? '/' : '/' . $slug;
-            $urls[$path] = date('Y-m-d', filemtime($file));
+            $lastmod = filemtime($file);
+            if ($slug === 'projects') {
+                // The list itself lives in the DB, so a project edit counts as a page change.
+                $row = DB::getInstance()->query("SELECT MAX(`updated`) AS lastUpdated FROM `projects`", []);
+                if (!empty($row[0]['lastUpdated'])) {
+                    $lastmod = max($lastmod, strtotime($row[0]['lastUpdated']));
+                }
+            }
+            $urls[$path] = date('Y-m-d', $lastmod);
         }
         ksort($urls);
 
