@@ -4,6 +4,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="google-site-verification" content="<?= $CONFIG->get('GOOGLE_VERIFICATION') ?>">
 
+    <!-- Consent Mode v2 defaults (everything denied until the visitor accepts) - must load before GTM -->
+    <script src="/<?= $CONFIG->get('JS_PATH') ?>consent-default.js?v=<?= $CONFIG->get('ASSET_VERSION') ?>"></script>
+
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -29,6 +32,8 @@
                        'Websites, tools and games by Oscar Freij – finished, active, on hold and dropped projects, with links to live sites and code.'],
         'contact'  => ['Contact | OffTheGridCG',
                        'Get in touch with Oscar Freij via LinkedIn, GitHub or Instagram.'],
+        'privacy'  => ['Privacy & cookies | OffTheGridCG',
+                       'How OffTheGridCG uses cookies and anonymous visitor statistics (Google Analytics), and how to change your choice.'],
         '404'      => ['Page not found | OffTheGridCG', ''],
     ];
     [$metaTitle, $metaDescription] = $pageMeta[$pageKey] ?? ['OffTheGridCG', ''];

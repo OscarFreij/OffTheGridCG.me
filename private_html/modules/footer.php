@@ -16,5 +16,9 @@
             </a>
         </li>
     </ul>
+    <div class="footer-links">
+        <a href="/privacy">Privacy &amp; cookies</a>
+        <button type="button" class="footer-linkbutton" data-consent-open>Cookie settings</button>
+    </div>
     &copy; <?= date("Y") ?> Oscar Freij. All rights reserved.
 </footer>

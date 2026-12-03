@@ -25,6 +25,7 @@ cat \
     "$CSS_DIR/home.css" \
     "$CSS_DIR/projects.css" \
     "$CSS_DIR/contact.css" \
+    "$CSS_DIR/consent.css" \
     > "$OUTPUT"
 
 printf 'version = %s\n' "$VERSION" > "$VERSION_FILE"

@@ -1,0 +1,102 @@
+/* ---------- Cookie consent ---------- */
+.consent {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 20;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 40px));
+    padding: 1.2em 1.3em 1.1em;
+    background-color: #252525f2;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid #ffffff2e;
+    border-radius: 1rem;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+    animation: consentIn 0.5s ease-out both;
+}
+
+.consent[hidden] {
+    display: none;
+}
+
+@keyframes consentIn {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+.consent-title {
+    margin: 0 0 0.3em;
+    font-family: var(--font-family);
+    font-size: 1.3em;
+    color: var(--secondary-color);
+}
+
+.consent .consent-text {
+    margin: 0 0 1em;
+    font-size: 0.95em;
+    color: #c8c8c8;
+}
+
+.consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+}
+
+/* Equal weight for both choices (IMY guidance: declining must be as easy as accepting) */
+.consent-button {
+    padding: 0.6em 1em;
+    font: inherit;
+    font-weight: bold;
+    color: whitesmoke;
+    background-color: #ffffff14;
+    border: 1px solid #ffffff2e;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.consent-button:hover,
+.consent-button:focus-visible {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin-bottom: 0.5em;
+}
+
+.footer-links a,
+.footer-linkbutton {
+    color: gray;
+    transition: color 0.2s ease-in-out;
+}
+
+.footer-linkbutton {
+    padding: 0;
+    font: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.footer-linkbutton:hover,
+.footer-linkbutton:focus-visible {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .consent {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+    }
+}

@@ -75,6 +75,7 @@ require_once $CONFIG->get('MODULES_PATH').'head.php';
     </div>
     <?php
     require $CONFIG->get('MODULES_PATH')."footer.php";
+    require $CONFIG->get('MODULES_PATH')."consent.php";
     require $CONFIG->get('MODULES_PATH')."postLoad.php";
     ?>
 </body>
