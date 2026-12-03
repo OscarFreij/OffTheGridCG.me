@@ -4,10 +4,13 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="google-site-verification" content="<?= $CONFIG->get('GOOGLE_VERIFICATION') ?>">
 
-    <!-- Consent Mode v2 defaults (everything denied until the visitor accepts) - must load before GTM -->
-    <script src="/<?= $CONFIG->get('JS_PATH') ?>consent-default.js?v=<?= $CONFIG->get('ASSET_VERSION') ?>"></script>
+    <!-- Consent Mode v2 defaults (everything denied until the visitor accepts) - must run before GTM.
+         Inlined to avoid a render-blocking request; CSP allows it by hash (see CSP::INLINE_SCRIPTS). -->
+    <script><?= \OffTheGridCG\CSP::inlineScript('consent-default.js') ?></script>
 
     <?php if ($CONFIG->get('GTM_TAG') !== '') { // No GTM_TAG (e.g. dev) = no Tag Manager at all ?>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://www.google-analytics.com">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
