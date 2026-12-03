@@ -53,4 +53,24 @@
     ?>
 
     <title>Website of OffTheGridCG</title>
+
+    <?php
+    $personSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Person',
+        '@id' => 'https://offthegridcg.me/#person',
+        'name' => 'Oscar Freij',
+        'alternateName' => 'OffTheGridCG',
+        'url' => 'https://offthegridcg.me/',
+        'jobTitle' => 'Web developer',
+        'sameAs' => [
+            'https://github.com/OscarFreij',
+            'https://www.linkedin.com/in/oscar-freij-4a5690165/',
+            'https://www.youtube.com/@offthegridgc9654',
+            'https://www.instagram.com/ogglas_unlimited/',
+            'https://www.instagram.com/ogglas_irl/',
+        ],
+    ];
+    ?>
+    <script type="application/ld+json"><?= json_encode($personSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
