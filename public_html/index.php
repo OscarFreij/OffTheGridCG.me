@@ -33,6 +33,16 @@ if ($requestPath === '/llms.txt') {
 $pathSegments = array_values(array_filter(explode('/', trim($requestPath, '/')), fn($segment) => $segment !== ''));
 $page = $pathSegments[0] ?? null;
 $pageIsValid = $page !== null && preg_match('/^[a-z0-9-]+$/', $page) === 1;
+
+// Resolved page: 'home', an existing page slug, or '404' (also sent as the HTTP status).
+if ($page === null || $page === 'home') {
+    $pageKey = 'home';
+} elseif ($pageIsValid && count($pathSegments) === 1 && file_exists($CONFIG->get('PAGES_PATH').$page.'.php')) {
+    $pageKey = $page;
+} else {
+    $pageKey = '404';
+    http_response_code(404);
+}
 // Routing Ending //
 
 // Webpage building Beginning //
@@ -42,7 +52,7 @@ $pageIsValid = $page !== null && preg_match('/^[a-z0-9-]+$/', $page) === 1;
 <?php
 require_once $CONFIG->get('MODULES_PATH').'head.php';
 ?>
-<body class="page-<?= $page === null ? 'home' : ($pageIsValid ? $page : '404') ?>">
+<body class="page-<?= $pageKey ?>">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= $CONFIG->get('GTM_TAG') ?>"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -53,17 +63,13 @@ require_once $CONFIG->get('MODULES_PATH').'head.php';
     <div class="wrapper">
         <?php
         $pagesPath = $CONFIG->get('PAGES_PATH');
-        if ($page === null)
+        if ($pageKey === '404')
         {
-            require $pagesPath.'home.php';
-        }
-        else if ($pageIsValid && file_exists($pagesPath.$page.'.php'))
-        {
-            require $pagesPath.$page.'.php';
+            require $CONFIG->get('EPAGES_PATH')."404.html";
         }
         else
         {
-            require $CONFIG->get('EPAGES_PATH')."404.html";
+            require $pagesPath.$pageKey.'.php';
         }
         ?>
     </div>

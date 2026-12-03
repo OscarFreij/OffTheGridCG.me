@@ -19,40 +19,39 @@
     <link rel="stylesheet" href="<?=$CONFIG->get('CSS_PATH')."bundle.css?v=".$CONFIG->get('ASSET_VERSION')?>">
 
     <?php
-    if ($page !== null)
-    {
-        switch ($page) {
-            case 'home':
-                ?>
-                <meta name="description" content="Official homepage of OffTheGridCG">
-                <?php
-                break;
-            case 'about':
-                ?>
-                <meta name="description" content="About me and my intressts.">
-                <?php
-                break;
-            case 'projects':
-                ?>
-                <meta name="description" content="A selection list of my projects that I have or currently am working on. With links for more info.">
-                <?php
-                break;
-            case 'contact':
-                ?>
-                <meta name="description" content="How to get in contact with me in various ways.">
-                <?php
-                break;
-        }
-    }
-    else
-    {
-        ?>
-        <meta name="description" content="Official homepage of OffTheGridCG">
-        <?php
-    }
+    // Per-page <title> and description. $pageKey is resolved in index.php ('home', a slug, or '404').
+    $pageMeta = [
+        'home'     => ['Oscar Freij – Developer & IT specialist | OffTheGridCG',
+                       'Personal website of Oscar Freij (OffTheGridCG): software developer and IT/infrastructure specialist building websites, tools and side projects.'],
+        'about'    => ['About Oscar Freij | OffTheGridCG',
+                       'About Oscar Freij – background, work in IT and infrastructure, and the hobbies and interests behind OffTheGridCG.'],
+        'projects' => ['Projects | OffTheGridCG',
+                       'Websites, tools and games by Oscar Freij – finished, active, on hold and dropped projects, with links to live sites and code.'],
+        'contact'  => ['Contact | OffTheGridCG',
+                       'Get in touch with Oscar Freij via LinkedIn, GitHub or Instagram.'],
+        '404'      => ['Page not found | OffTheGridCG', ''],
+    ];
+    [$metaTitle, $metaDescription] = $pageMeta[$pageKey] ?? ['OffTheGridCG', ''];
+    $baseUrl = rtrim($CONFIG->get('APP_URL'), '/');
+    $canonicalUrl = $baseUrl.($pageKey === 'home' ? '/' : '/'.$pageKey);
+    $noindex = $pageKey === '404' || $CONFIG->get('APP_ENV') !== 'production';
     ?>
-
-    <title>Website of OffTheGridCG</title>
+    <title><?= htmlspecialchars($metaTitle, ENT_QUOTES) ?></title>
+    <?php if ($metaDescription !== '') { ?>
+    <meta name="description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES) ?>">
+    <?php } ?>
+    <?php if ($noindex) { ?>
+    <meta name="robots" content="noindex, nofollow">
+    <?php } ?>
+    <?php if ($pageKey !== '404') { ?>
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OffTheGridCG">
+    <meta property="og:title" content="<?= htmlspecialchars($metaTitle, ENT_QUOTES) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES) ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES) ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($baseUrl, ENT_QUOTES) ?>/static/icon.png">
+    <?php } ?>
 
     <?php
     $personSchema = [
