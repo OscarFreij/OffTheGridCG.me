@@ -4,7 +4,7 @@
     </header>
     <main>
         <h2>What is collected</h2>
-        <p>This site uses Google Analytics (via Google Tag Manager) to collect anonymous visitor statistics, such as which pages are visited, roughly where visitors come from and what kind of device they use. It helps me see what's worth improving. Nothing is used for advertising and nothing is sold or shared for marketing.</p>
+        <p>This site uses Google Analytics (via Google Tag Manager) to collect anonymous visitor statistics, such as which pages are visited, which outgoing links are clicked, roughly where visitors come from and what kind of device they use. It helps me see what's worth improving. Nothing is used for advertising and nothing is sold or shared for marketing.</p>
         <p>There are no contact forms or accounts on this site, so no other personal data is collected.</p>
 
         <h2>Cookies</h2>

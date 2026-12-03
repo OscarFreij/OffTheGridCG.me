@@ -48,7 +48,7 @@ if ($page === null || $page === 'home') {
 // Webpage building Beginning //
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-type="<?= $pageKey ?>">
 <?php
 require_once $CONFIG->get('MODULES_PATH').'head.php';
 ?>

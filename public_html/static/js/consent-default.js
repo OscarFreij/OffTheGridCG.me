@@ -12,6 +12,9 @@ gtag('consent', 'default', {
     wait_for_update: 500
 });
 
+// Page type for GTM ('home', 'about', 'projects', ..., or '404'), set on <html> by index.php
+dataLayer.push({ page_type: document.documentElement.getAttribute('data-page-type') || 'unknown' });
+
 try {
     var otgConsent = JSON.parse(localStorage.getItem('otg_consent') || 'null');
     // A choice is remembered for 12 months, then we ask again

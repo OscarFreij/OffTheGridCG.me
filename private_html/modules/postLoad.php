@@ -1,6 +1,7 @@
 <div class="postLoad">
     <script src="<?=$CONFIG->get('JS_PATH')?>navbar.js" defer></script>
     <script src="<?=$CONFIG->get('JS_PATH')?>consent.js?v=<?=$CONFIG->get('ASSET_VERSION')?>" defer></script>
+    <script src="<?=$CONFIG->get('JS_PATH')?>tracking.js?v=<?=$CONFIG->get('ASSET_VERSION')?>" defer></script>
 <?php
     if ($page !== null)
     {
