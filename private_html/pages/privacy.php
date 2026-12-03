@@ -8,7 +8,9 @@
         <p>There are no contact forms or accounts on this site, so no other personal data is collected.</p>
 
         <h2>Cookies</h2>
-        <p>Google Analytics only sets cookies (<code>_ga</code>, <code>_ga_*</code>) if you choose <em>Accept</em> in the cookie banner. If you decline, no analytics cookies are stored. Your choice itself is saved in your browser's local storage (<code>otg_consent</code>) so you aren't asked on every page, and you're asked again after 12 months.</p>
+        <p>Google Analytics only sets cookies (<code>_ga</code>, <code>_ga_*</code>) if you choose <em>Accept</em> in the cookie banner. Those cookies let it recognise repeat visits.</p>
+        <p>The site uses Google Consent Mode. Until you choose, and if you decline, no cookies are set or read, but Google Analytics still sends anonymous, cookieless signals (which page was viewed, when, and the browser and device type). They carry no identifier that links them to you or to your other visits, and Google uses them only for aggregated statistics. Your IP address is visible to Google when the signal is sent, as with any request, but Google Analytics does not store it.</p>
+        <p>Your choice itself is saved in your browser's local storage (<code>otg_consent</code>) so you aren't asked on every page, and you're asked again after 12 months.</p>
         <p>You can change your choice at any time: <button type="button" class="footer-linkbutton" data-consent-open>open cookie settings</button>. Declining removes any analytics cookies already set.</p>
 
         <h2>Google</h2>
