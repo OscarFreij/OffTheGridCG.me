@@ -53,10 +53,12 @@ if ($page === null || $page === 'home') {
 require_once $CONFIG->get('MODULES_PATH').'head.php';
 ?>
 <body class="page-<?= $pageKey ?>">
+    <?php if ($CONFIG->get('GTM_TAG') !== '') { ?>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= $CONFIG->get('GTM_TAG') ?>"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <?php } ?>
     <?php
     require_once $CONFIG->get('MODULES_PATH').'navbar.php';
     ?>
